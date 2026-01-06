@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聊天记录报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-balance {
+                text-wrap: balance;
+            }
+            .bg-gradient-circle {
+                background: radial-gradient(circle, rgba(220,250,230,0.8) 0%, rgba(245,255,248,0) 70%);
+            }
+            .section-fade {
+                opacity: 0;
+                transform: translateY(40px) scale(0.98);
+                transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .section-fade.active {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            .hover-lift {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 30px rgba(0, 200, 83, 0.15);
+            }
+            .progress-shine {
+                background: linear-gradient(90deg, #00C853, #2ECC71, #00C853);
+                background-size: 200% 100%;
+                animation: shine 2s linear infinite;
+            }
+            @keyframes shine {
+                0% { background-position: 200% 0; }
+                100% { background-position: -200% 0; }
+            }
+            .text-fade-in {
+                opacity: 0;
+                animation: textFade 1s ease forwards;
+                animation-delay: 0.3s;
+            }
+            @keyframes textFade {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+            .lock-rotate {
+                transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+            .lock-rotate.active {
+                transform: rotate(90deg);
+            }
+            .fade-out {
+                animation: fadeOut 1.2s ease forwards;
+            }
+            @keyframes fadeOut {
+                0% { opacity: 1; transform: scale(1); }
+                50% { opacity: 0.5; transform: scale(1.1); }
+                100% { opacity: 0; transform: scale(0); }
+            }
+            .overflow-hidden-lock {
+                overflow: hidden;
+            }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00C853',
+                        accent: '#FFC107',
+                        neutral: '#F5F5F5',
+                        textDark: '#212121',
+                        textLight: '#757575',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-neutral font-sans text-textDark overflow-x-hidden overflow-hidden-lock" id="body">
+    <div id="lockPage" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white">
+        <div class="text-center mb-12">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4">时光密语</h2>
+            <p class="text-textLight">解锁专属你们的聊天记忆</p>
+            <div class="flex items-center justify-center gap-4 mt-4">
+                <div class="w-16 h-16 rounded-full border-2 border-primary overflow-hidden">
+                    <img src="mine.jpg" alt="头像1" class="w-full h-full object-cover">
+                </div>
+                <p class="text-textLight text-lg">明天会更好 & in.</p>
+                <div class="w-16 h-16 rounded-full border-2 border-primary overflow-hidden">
+                    <img src="in.jpg" alt="头像2" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+        <div id="lockIcon" class="w-28 h-28 border-8 border-primary rounded-2xl flex items-center justify-center lock-rotate cursor-pointer">
+            <img src="hajimi.jpg" alt="" class="w-16 h-16 object-contain">
+        </div>
+        <p class="mt-8 text-textLight text-sm">点击哈基米解锁</p>
+    </div>
+    <div id="progressBar" class="fixed top-0 left-0 h-1.5 progress-shine z-50 transition-all duration-500" style="width: 0%"></div>
+    <div class="fixed bottom-8 right-8 z-40 flex flex-col gap-4">
+        <button onclick="scrollToPage('page1')" class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-lg hover-lift bg-blur">1</button>
+        <button onclick="scrollToPage('page2')" class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-lg hover-lift bg-blur">2</button>
+        <button onclick="scrollToPage('page3')" class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-lg hover-lift bg-blur">3</button>
+        <button onclick="scrollToPage('page4')" class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-lg hover-lift bg-blur">4</button>
+    </div>
+    <section id="page1" class="min-h-screen flex flex-col items-center justify-center px-4 py-8 section-fade relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(0,200,83,0.05),transparent_50%)]"></div>
+        <div class="max-w-3xl w-full relative z-10">
+            <p class="text-sm text-textLight tracking-widest mb-6 text-fade-in"明天会更好 & in.</p>
+            <h1 class="text-[clamp(2rem,8vw,5rem)] font-bold mb-4 text-fade-in">
+                我 <span class="text-primary">&</span> 何怡程.
+            </h1>
+            <div class="w-24 h-1 bg-accent mb-8 text-fade-in"></div>
+            <p class="text-lg mb-2 text-fade-in">每一段对话</p>
+            <p class="text-lg mb-6 text-fade-in">都是独一无二的相遇</p>
+            <p class="text-lg mb-2 text-fade-in">让我们一起回顾</p>
+            <p class="text-lg text-fade-in">那些珍贵的聊天时光</p>
+        </div>
+    </section>
+    <section id="page2" class="min-h-screen flex flex-col items-center justify-center px-4 py-8 section-fade relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(0,200,83,0.05),transparent_50%)]"></div>
+        <div class="max-w-3xl w-full relative z-10">
+            <p class="text-sm text-textLight mb-6">第一次聊天</p>
+            <h2 class="text-[clamp(1.5rem,6vw,4rem)] font-bold mb-8">故事的开始</h2>
+            <div class="bg-white rounded-2xl shadow-xl p-8 hover-lift">
+                <p class="text-textLight mb-2">我们第一次聊天在</p>
+                <p class="text-[clamp(1.2rem,4vw,2.5rem)] font-bold text-primary mb-4">2024年11月22日</p>
+                <p class="text-textLight mb-2">距今已有</p>
+                <p class="text-[clamp(1.2rem,4vw,2.5rem)] font-bold text-primary">409 天</p>
+            </div>
+        </div>
+    </section>
+    <section id="page3" class="min-h-screen flex flex-col items-center justify-center px-4 py-8 section-fade relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(0,200,83,0.05),transparent_50%)]"></div>
+        <div class="max-w-3xl w-full relative z-10">
+            <p class="text-sm text-textLight mb-6">常用语</p>
+            <h2 class="text-[clamp(1.5rem,6vw,4rem)] font-bold mb-8">独属于你们的秘密</h2>
+            <p class="text-textLight mb-12">历史以来，你们说得最多的是:</p>
+            <div class="relative h-96 w-full bg-gradient-circle rounded-2xl flex items-center justify-center mb-8 hover-lift overflow-hidden">
+                <img id="wordCloudImage" src="ciyun.jpg" alt="常用语词云图" class="w-full h-full object-contain rounded-2xl transition-opacity duration-700">
+                <div class="absolute text-textLight text-sm" id="placeholderText"></div>
+            </div>
+            <div class="text-center">
+                <p class="text-textLight mb-4">你们最爱说的三句话:</p>
+                <div class="flex justify-center gap-4 flex-wrap">
+                    <span class="bg-primary/20 text-primary px-4 py-2 rounded-full font-medium hover-lift">嗯嗯</span>
+                    <span class="bg-gray-200 px-4 py-2 rounded-full font-medium hover-lift">哦哦</span>
+                    <span class="bg-gray-200 px-4 py-2 rounded-full font-medium hover-lift">奥奥</span>
+                </div>
+                <p class="text-xs text-textLight mt-4">颜色越深代表出现频率越高</p>
+            </div>
+        </div>
+    </section>
+    <section id="page4" class="min-h-screen flex flex-col items-center justify-center px-4 py-8 section-fade relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,200,83,0.05),transparent_50%)]"></div>
+        <div class="max-w-3xl w-full relative z-10">
+            <p class="text-sm text-textLight mb-6">历史统计</p>
+            <h2 class="text-[clamp(1.5rem,6vw,4rem)] font-bold mb-8">我 & 何怡程.的历史以来</h2>
+            <div class="bg-white rounded-2xl shadow-xl p-8 hover-lift">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="hover-lift p-3 rounded-lg">
+                            <p class="text-textLight mb-1">一共发出</p>
+                            <p class="text-[clamp(1rem,3vw,1.8rem)] font-bold text-primary">54,774 条消息</p>
+                        </div>
+                        <div class="hover-lift p-3 rounded-lg">
+                            <p class="text-textLight mb-1">总计</p>
+                            <p class="text-[clamp(1rem,3vw,1.8rem)] font-bold text-primary">223,361 字</p>
+                        </div>
+                        <div class="hover-lift p-3 rounded-lg">
+                            <p class="text-textLight mb-1">图片</p>
+                            <p class="text-[clamp(1rem,3vw,1.8rem)] font-bold text-primary">1,728 张</p>
+                        </div>
+                        <div class="hover-lift p-3 rounded-lg">
+                            <p class="text-textLight mb-1">语音</p>
+                            <p class="text-[clamp(1rem,3vw,1.8rem)] font-bold text-primary">15 条</p>
+                        </div>
+                        <div class="hover-lift p-3 rounded-lg">
+                            <p class="text-textLight mb-1">表情包</p>
+                            <p class="text-[clamp(1rem,3vw,1.8rem)] font-bold text-primary">8,174 张</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col justify-center items-center gap-6">
+                        <div class="text-center hover-lift p-3 rounded-full bg-white shadow-md">
+                            <p class="text-textLight text-sm mb-2">我最常用的表情包</p>
+                            <div class="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+                                <img src="mine-index.png" alt="表情包" class="w-full h-full object-cover rounded-full transition-transform duration-500 hover:scale-110">
+                            </div>
+                        </div>
+                        <div class="text-center hover-lift p-3 rounded-full bg-white shadow-md">
+                            <p class="text-textLight text-sm mb-2">何怡程.常用的表情包</p>
+                            <div class="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
+                                <img src="in.index.png" alt="表情包" class="w-full h-full object-cover rounded-full transition-transform duration-500 hover:scale-110">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+        function scrollToPage(pageId) { document.getElementById(pageId).scrollIntoView({ behavior: 'smooth' }); }
+        function checkSectionVisibility() {
+            const sections = document.querySelectorAll('.section-fade');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                const isVisible = rect.top <= window.innerHeight * 0.7 && rect.bottom >= window.innerHeight * 0.3;
+                if (isVisible) section.classList.add('active');
+            });
+        }
+        function updateProgressBar() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('progressBar').style.width = scrollPercent + '%';
+        }
+        function checkImageLoaded() {
+            const img = document.getElementById('wordCloudImage');
+            const placeholder = document.getElementById('placeholderText');
+            if (img.src && img.src !== window.location.href) placeholder.style.display = 'none';
+        }
+        window.addEventListener('scroll', () => { checkSectionVisibility(); updateProgressBar(); });
+        window.addEventListener('load', () => { checkImageLoaded(); });
+        document.getElementById('wordCloudImage').addEventListener('load', checkImageLoaded);
+        document.getElementById('lockIcon').addEventListener('click', function() {
+            this.classList.add('active');
+            setTimeout(() => {
+                document.getElementById('lockPage').classList.add('fade-out');
+                setTimeout(() => {
+                    document.getElementById('lockPage').style.display = 'none';
+                    document.getElementById('body').classList.remove('overflow-hidden-lock');
+                    checkSectionVisibility();
+                    updateProgressBar();
+                }, 1200);
+            }, 600);
+        });
+    </script>
+</body>
+</html>
